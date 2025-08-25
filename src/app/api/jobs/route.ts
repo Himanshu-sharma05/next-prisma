@@ -25,3 +25,16 @@ export async function POST(request:Request){
         }
 
 }
+
+export async function GET(request:Request){
+    try {
+        const data = await prisma.job.findMany({
+            orderBy:{
+                postedAt:'desc'
+            }
+        })
+    } catch (error) {
+        console.log("Internal server Error",error);
+        return new NextResponse("internal server Error",{status:500});
+    }
+}
